@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>DomStroy task management</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+  <header class="header"><div class="brand">DomStroy task management</div></header>
+
+  <main class="main">
+    <div class="toolbar">
+      <button id="btn-new-task" class="btn">+ Yangi vazifa</button>
+      <button id="btn-export-tasks" class="btn ghost">Vazifalar CSV</button>
+      <button id="btn-export-leader" class="btn ghost">Leaderboard CSV</button>
+    </div>
+
+    <div id="taskList" class="task-list"></div>
+  </main>
+</div>
+
+<!-- Task modal -->
+<div id="taskModal" class="modal hidden">
+  <div class="modal-card">
+    <h3>Yangi vazifa</h3>
+    <div class="form">
+      <label>Sarlavha</label><input id="taskTitle" class="input" />
+      <label>Tavsif</label><textarea id="taskDesc" class="input"></textarea>
+      <label>Muddat</label><input id="taskDeadline" type="date" class="input" />
+      <label>Takrorlanish</label>
+      <select id="taskRepeat" class="input"><option value="none">Hech</option><option value="daily">Kunlik</option><option value="weekly">Haftalik</option><option value="monthly">Oylik</option></select>
+      <label>Ishtirokchilar (Ctrl/Shift to multi-select)</label>
+      <select id="taskMembers" class="input" multiple size="6"></select>
+      <div style="margin-top:10px">
+        <button id="saveTask" class="btn">Saqlash</button>
+        <button id="cancelTask" class="btn ghost">Bekor</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Chat modal -->
+<div id="chatModal" class="modal hidden">
+  <div class="modal-card">
+    <h3 id="chatTitle">Vazifa chat</h3>
+    <div id="chatBox" class="chatBox"></div>
+    <div class="chatControls">
+      <input id="chatInput" class="input" placeholder="Xabar yozing..." />
+      <input id="chatFile" type="file" style="display:none" />
+      <button id="attachBtn" class="btn ghost">📎</button>
+      <button id="sendBtn" class="btn">Yuborish</button>
+      <button id="closeChat" class="btn ghost">Yopish</button>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
